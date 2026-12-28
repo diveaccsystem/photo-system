@@ -6,7 +6,7 @@
 
 const CONFIG = {
   // ✅ الرابط الأساسي لـ Google Apps Script (نظام شركات التصوير)
-  GAS_URL: 'PUT_NEW_GAS_URL_HERE',
+  GAS_URL: 'https://script.google.com/macros/s/AKfycbwyy3oKDEIvPTA-5NCRC2KeWtJUAx02DUxvNbwoOQR65nEMXgIr0gq6p4S9eij6L2_9/exec',
 
   // ✅ صلاحية الجلسة (24 ساعة)
   SESSION_DURATION: 24 * 60 * 60 * 1000,
