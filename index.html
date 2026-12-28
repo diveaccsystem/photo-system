@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
+  <meta name="theme-color" content="#1e2b4f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="نظام إدارة شركات التصوير - تسجيل الدخول">
+  <meta name="author" content="Photo System">
+
+  <link rel="icon" type="image/png" href="favicon.png">
+  <title>📸 Photo System | تسجيل الدخول</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #0f1f3d;
+      --navy2: #1a3260;
+      --gold: #f5c842;
+      --gold2: #e6b800;
+      --blue: #2563eb;
+      --green: #16a34a;
+      --red: #dc2626;
+      --orange: #ea580c;
+      --bg: #f0f4f8;
+      --card: #fff;
+      --border: #dde4f0;
+      --text: #1a2540;
+      --text-lt: #5a6a8a;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 4px 24px rgba(15,31,61,.10);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Cairo', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: var(--bg);
+      padding: 20px;
+    }
+
+    .login-wrapper {
+      width: 100%;
+      max-width: 1100px;
+      background: linear-gradient(135deg, #0f1f3d 0%, #1a3260 100%);
+      border-radius: 24px;
+      padding: 40px;
+      box-shadow: 0 20px 60px rgba(15,31,61,0.4);
+      display: flex;
+      gap: 40px;
+      align-items: stretch;
+      min-height: 500px;
+    }
+
+    .info-side {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      color: white;
+      padding: 20px;
+    }
+
+    .info-side .logo { font-size: 48px; margin-bottom: 16px; }
+    .info-side h1 { color: var(--gold); font-size: 28px; font-weight: 900; margin-bottom: 8px; }
+    .info-side p { color: rgba(255,255,255,0.7); font-size: 15px; line-height: 1.8; margin-bottom: 20px; }
+
+    .info-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .info-feature {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.2s;
+    }
+
+    .info-feature:hover {
+      background: rgba(255,255,255,0.15);
+      transform: translateY(-2px);
+    }
+
+    .info-feature .icon { font-size: 22px; flex-shrink: 0; color: #ffffff; }
+    .info-feature .text { font-size: 13px; color: rgba(255,255,255,0.85); }
+    .info-feature .text strong { color: var(--gold); }
+
+    .login-card {
+      width: 420px;
+      max-width: 100%;
+      background: white;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 36px 32px;
+      flex-shrink: 0;
+    }
+
+    .login-card h2 {
+      text-align: center;
+      color: var(--navy);
+      font-size: 24px;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+
+    .login-card .subtitle {
+      text-align: center;
+      color: var(--text-lt);
+      font-size: 13px;
+      margin-bottom: 28px;
+    }
+
+    .input-group { margin-bottom: 18px; }
+    .input-group label { display: block; margin-bottom: 6px; color: var(--text); font-weight: 600; font-size: 13px; }
+    .input-group label .required { color: var(--red); }
+
+    .input-group input {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border);
+      background: #fafbfd;
+      color: var(--text);
+      font-size: 15px;
+      font-family: 'Cairo', sans-serif;
+      transition: 0.2s;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .input-group input:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 4px rgba(245, 200, 66, 0.15);
+      background: white;
+    }
+
+    .input-group input:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .password-wrapper { position: relative; display: flex; align-items: center; }
+    .password-wrapper input { padding-left: 48px; }
+
+    .toggle-password {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      font-size: 20px;
+      cursor: pointer;
+      color: var(--text-lt);
+      padding: 4px 6px;
+      transition: 0.2s;
+      border-radius: 6px;
+    }
+
+    .toggle-password:hover { background: #f0f4f8; color: var(--navy); }
+
+    .btn-login {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, var(--navy), var(--navy2));
+      color: var(--gold);
+      font-size: 18px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: all 0.25s;
+      box-shadow: 0 4px 16px rgba(15,31,61,0.25);
+      font-family: 'Cairo', sans-serif;
+      margin-top: 8px;
+    }
+
+    .btn-login:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(15,31,61,0.35);
+    }
+
+    .btn-login:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
+
+    .error-msg {
+      color: var(--red);
+      text-align: center;
+      margin-top: 14px;
+      font-size: 13px;
+      font-weight: 600;
+      display: none;
+      background: #fee2e2;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      line-height: 1.5;
+      white-space: pre-wrap;
+    }
+
+    .error-msg.show { display: block; }
+
+    .footer-note {
+      text-align: center;
+      padding: 10px 0 2px 0;
+      color: #94a3b8;
+      font-size: 10px;
+      border-top: 1px solid #e2e8f0;
+      margin-top: 8px;
+    }
+
+    .footer-note strong { color: #1e2b4f; }
+
+    .loading-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15,31,61,0.7);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      z-index: 10000;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .loading-overlay.show { display: flex; }
+
+    .loading-container {
+      background: white;
+      padding: 28px 40px;
+      border-radius: 60px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    }
+
+    .spinner {
+      width: 30px;
+      height: 30px;
+      border: 4px solid #e2e8f0;
+      border-top-color: var(--gold);
+      border-radius: 50%;
+      animation: spin .7s linear infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .loading-text {
+      color: var(--navy);
+      font-size: 16px;
+      font-weight: 700;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    @media (max-width: 900px) {
+      .login-wrapper { flex-direction: column; padding: 24px; min-height: auto; }
+      .login-card { order: 1; width: 100%; }
+      .info-side { order: 2; padding: 10px 0; text-align: center; }
+      .info-features { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 500px) {
+      .login-wrapper { padding: 16px; border-radius: 16px; }
+      .login-card { padding: 20px 16px; }
+      .login-card h2 { font-size: 20px; }
+      .info-features { grid-template-columns: 1fr; }
+      .info-side .logo { font-size: 36px; }
+      .info-side h1 { font-size: 18px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="login-wrapper">
+
+  <div class="info-side">
+    <div class="logo">📸</div>
+    <h1>نظام إدارة شركات التصوير</h1>
+    <p>تحكم كامل في الشركات والفروع والمصورين والفواتير والعمولات والتوزيع</p>
+
+    <div class="info-features">
+      <div class="info-feature">
+        <span class="icon">📊</span>
+        <span class="text"><strong>إدارة متكاملة</strong><br>شركات وفروع ومصورين</span>
+      </div>
+      <div class="info-feature">
+        <span class="icon">💰</span>
+        <span class="text"><strong>فواتير وعمولات</strong><br>إصدار ومتابعة دقيقة</span>
+      </div>
+      <div class="info-feature">
+        <span class="icon">📈</span>
+        <span class="text"><strong>تقارير وتحليلات</strong><br>مبيعات وعمولات وأرباح</span>
+      </div>
+      <div class="info-feature">
+        <span class="icon">🎯</span>
+        <span class="text"><strong>توزيع وتسليم</strong><br>متابعة المصورين والتسليم</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="login-card">
+    <h2>🔐 تسجيل الدخول</h2>
+    <p class="subtitle">أدخل بياناتك للوصول إلى لوحة التحكم</p>
+
+    <div class="input-group">
+      <label for="email">البريد الإلكتروني <span class="required">*</span></label>
+      <input type="email" id="email" placeholder="example@domain.com" autocomplete="username" inputmode="email">
+    </div>
+
+    <div class="input-group">
+      <label for="password">كلمة المرور <span class="required">*</span></label>
+      <div class="password-wrapper">
+        <input type="password" id="password" placeholder="••••••••" autocomplete="current-password">
+        <button type="button" class="toggle-password" id="togglePassBtn" aria-label="إظهار/إخفاء كلمة المرور">👁️</button>
+      </div>
+    </div>
+
+    <button class="btn-login" id="loginBtn" type="button">🚀 تسجيل الدخول</button>
+
+    <div id="errorMsg" class="error-msg"></div>
+
+    <div class="footer-note">
+      <span>© 2025 <strong>📸 Photo System</strong> — جميع الحقوق محفوظة</span>
+    </div>
+  </div>
+
+</div>
+
+<div id="loadingOverlay" class="loading-overlay">
+  <div class="loading-container">
+    <div class="spinner"></div>
+    <span class="loading-text">جاري التحقق...</span>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="session.js"></script>
+<script src="ui.js"></script>
+
+<script>
+(function() {
+  'use strict';
+
+  let _loginInProgress = false;
+
+  (function checkExistingSession() {
+    try {
+      const sessionUser = sessionStorage.getItem('currentUser');
+      if (!sessionUser) return;
+      try {
+        const user = JSON.parse(sessionUser);
+        if (user.expiry && Date.now() > user.expiry) {
+          sessionStorage.clear();
+          return;
+        }
+        if (user.type) {
+          const page = CONFIG.DASHBOARD_PAGES[user.type] || 'Dashboard.html';
+          window.location.href = page;
+          return;
+        }
+      } catch(e) {}
+    } catch(e) {}
+  })();
+
+  const elEmail = document.getElementById('email');
+  const elPassword = document.getElementById('password');
+  const elLoginBtn = document.getElementById('loginBtn');
+  const elErrorMsg = document.getElementById('errorMsg');
+  const elTogglePassBtn = document.getElementById('togglePassBtn');
+  const elLoadingOverlay = document.getElementById('loadingOverlay');
+
+  elTogglePassBtn.addEventListener('click', function() {
+    if (elPassword.type === 'password') {
+      elPassword.type = 'text';
+      this.textContent = '🙈';
+    } else {
+      elPassword.type = 'password';
+      this.textContent = '👁️';
+    }
+  });
+
+  function showError(message) {
+    elErrorMsg.textContent = message;
+    elErrorMsg.classList.add('show');
+  }
+
+  function hideError() {
+    elErrorMsg.classList.remove('show');
+    elErrorMsg.textContent = '';
+  }
+
+  function showLoading() {
+    elLoadingOverlay.classList.add('show');
+    elLoginBtn.disabled = true;
+    elEmail.disabled = true;
+    elPassword.disabled = true;
+  }
+
+  function hideLoading() {
+    elLoadingOverlay.classList.remove('show');
+    elLoginBtn.disabled = false;
+    elEmail.disabled = false;
+    elPassword.disabled = false;
+  }
+
+  async function login() {
+    if (_loginInProgress) return;
+    hideError();
+
+    const email = elEmail.value.trim().toLowerCase();
+    const password = elPassword.value.trim();
+
+    if (!email || !password) {
+      showError('⚠️ يرجى إدخال البريد الإلكتروني وكلمة المرور');
+      return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      showError('⚠️ صيغة البريد الإلكتروني غير صحيحة');
+      return;
+    }
+
+    _loginInProgress = true;
+    showLoading();
+
+    try {
+      const result = await callGAS('login', { email, password });
+      console.log('📡 Login result:', result);
+
+      if (!result || !result.success) {
+        showError(result?.message || '❌ البريد الإلكتروني أو كلمة المرور غير صحيحة');
+        return;
+      }
+
+      if (!result.user || !result.user.type) {
+        showError('❌ بيانات المستخدم غير مكتملة. تواصل مع الإدارة.');
+        return;
+      }
+
+      if (!result.user.permissions || result.user.permissions.length === 0) {
+        if (typeof getDefaultPermissionsForType === 'function') {
+          result.user.permissions = getDefaultPermissionsForType(result.user.type);
+        } else {
+          result.user.permissions = [];
+        }
+      }
+
+      Session.save(result.user);
+
+      const savedUser = Session.getUser();
+      if (!savedUser || !savedUser.type) {
+        showError('❌ فشل حفظ الجلسة. تحقق من إعدادات المتصفح.');
+        return;
+      }
+
+      let targetPage = '';
+      if (result.dashboardPage) {
+        const serverPage = result.dashboardPage.endsWith('.html')
+          ? result.dashboardPage
+          : result.dashboardPage + '.html';
+        const allowedPage = CONFIG.DASHBOARD_PAGES[result.user.type];
+        if (allowedPage && serverPage === allowedPage) {
+          targetPage = serverPage;
+        }
+      }
+
+      if (!targetPage) {
+        targetPage = CONFIG.DASHBOARD_PAGES[result.user.type] || '';
+      }
+
+      if (!targetPage) {
+        const supportedTypes = Object.keys(CONFIG.DASHBOARD_PAGES || {}).join(', ') || 'لا شيء';
+        showError(
+          `❌ نوع الحساب "${result.user?.type || 'غير معروف'}" غير مدعوم.\n` +
+          `الأنواع المدعومة: ${supportedTypes}`
+        );
+        Session.clear();
+        return;
+      }
+
+      if (!window._redirecting) {
+        window._redirecting = true;
+        const loadingText = elLoadingOverlay.querySelector('.loading-text');
+        if (loadingText) loadingText.textContent = 'جاري التوجيه...';
+        window.location.href = targetPage;
+      }
+
+    } catch (err) {
+      console.error('❌ Login error:', err);
+      let errorMessage = '❌ تعذّر الاتصال بالخادم';
+      if (err && err.message) {
+        if (err.message.includes('timeout') || err.message.includes('وقت')) {
+          errorMessage = '⏱️ انتهى وقت الاتصال. تحقق من الإنترنت وحاول مجدداً.';
+        } else if (err.message.includes('فشل')) {
+          errorMessage = '❌ فشل الاتصال بالخادم. تحقق من الإنترنت.';
+        } else {
+          errorMessage = '❌ ' + err.message;
+        }
+      }
+      showError(errorMessage);
+    } finally {
+      _loginInProgress = false;
+      if (!window._redirecting) hideLoading();
+    }
+  }
+
+  elLoginBtn.addEventListener('click', login);
+
+  elEmail.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); login(); }
+  });
+
+  elPassword.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); login(); }
+  });
+
+  setTimeout(() => elEmail.focus(), 100);
+
+  console.log('📸 Photo System - صفحة تسجيل الدخول جاهزة');
+})();
+</script>
+</body>
+</html>
