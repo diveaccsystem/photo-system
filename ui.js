@@ -560,9 +560,9 @@
     /**
      * تعيين عنوان الصفحة
      */
-    setPageTitle(pageName) {
-  document.title = `📸 Photo System | ${pageName}`;
-}
+      setPageTitle(pageName) {
+      document.title = `📸 Photo System | ${pageName}`;
+    },
   // ============================================================
   // 1️⃣1️⃣ اختصارات لوحة المفاتيح للمودالات
   // ============================================================
