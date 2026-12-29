@@ -712,7 +712,19 @@ async function fetchDashboard() {
     rerenderCurrentView();
   }
 }
-
+// ✅ تحديث البيانات مع إبطال الـ Cache
+async function refreshData() {
+  // إبطال Client Cache للأكشنات المتأثرة
+  if (typeof clearGASClientCache === 'function') {
+    clearGASClientCache('getDashboardBootstrap');
+    clearGASClientCache('getAllCompaniesData');
+    clearGASClientCache('getAllBranchesData');
+    clearGASClientCache('getAllUsersData');
+    clearGASClientCache('getBranchesByCompany');
+    clearGASClientCache('getCompanyUsersWithPermissions');
+  }
+  return fetchDashboard();
+}
 function rerenderCurrentView() {
   if (currentView === 'companies') renderCompaniesTable();
   else if (currentView === 'branches') renderBranchesTable();
@@ -906,7 +918,7 @@ async function saveCompany(e) {
     if (r && r.success) {
       closeModal('companyModal');
       showAlertDialog(r.message || '✅ تم الحفظ', 'success', () => {
-        fetchDashboard().then(() => showCompanies());
+        refreshData().then(() => showCompanies());
       });
     } else {
       showAlertDialog('❌ ' + (r?.message || 'فشل الحفظ'), 'error');
@@ -925,7 +937,7 @@ function doDeleteCompany(id) {
       const r = await callGAS('deleteCompany', { companyId: id });
       if (r && r.success) {
         showAlertDialog('✅ تم الحذف', 'success', () => {
-          fetchDashboard().then(() => showCompanies());
+          refreshData().then(() => showCompanies());
         });
       } else {
         showAlertDialog('❌ ' + (r?.message || 'فشل الحذف'), 'error');
@@ -941,7 +953,7 @@ function doToggleCompany(id) {
     try {
       const r = await callGAS('toggleCompanyStatus', { companyId: id });
       if (r && r.success) {
-        fetchDashboard().then(() => showCompanies());
+        refreshData().then(() => showCompanies());
       } else {
         showAlertDialog('❌ ' + (r?.message || 'فشل'), 'error');
       }
@@ -1091,7 +1103,7 @@ async function saveBranch(e) {
     if (r && r.success) {
       closeModal('branchModal');
       showAlertDialog(r.message || '✅ تم الحفظ', 'success', () => {
-        fetchDashboard().then(() => showBranches());
+        refreshData().then(() => showBranches());
       });
     } else {
       showAlertDialog('❌ ' + (r?.message || 'فشل الحفظ'), 'error');
@@ -1110,7 +1122,7 @@ function doDeleteBranch(id) {
       const r = await callGAS('deleteBranch', { branchId: id });
       if (r && r.success) {
         showAlertDialog('✅ تم الحذف', 'success', () => {
-          fetchDashboard().then(() => showBranches());
+          refreshData().then(() => showBranches());
         });
       } else {
         showAlertDialog('❌ ' + (r?.message || 'فشل الحذف'), 'error');
@@ -1126,7 +1138,7 @@ function doToggleBranch(id) {
     try {
       const r = await callGAS('toggleBranchStatus', { branchId: id });
       if (r && r.success) {
-        fetchDashboard().then(() => showBranches());
+        refreshData().then(() => showBranches());
       } else {
         showAlertDialog('❌ ' + (r?.message || 'فشل'), 'error');
       }
@@ -1312,7 +1324,7 @@ async function saveUser(e) {
     if (r && r.success) {
       closeModal('userModal');
       showAlertDialog(r.message || '✅ تم الحفظ', 'success', () => {
-        fetchDashboard().then(() => showUsers());
+        refreshData().then(() => showUsers());
       });
     } else {
       showAlertDialog('❌ ' + (r?.message || 'فشل الحفظ'), 'error');
@@ -1331,7 +1343,7 @@ function doDeleteUser(id) {
       const r = await callGAS('deleteUser', { targetUserId: id });
       if (r && r.success) {
         showAlertDialog('✅ تم الحذف', 'success', () => {
-          fetchDashboard().then(() => showUsers());
+          refreshData().then(() => showUsers());
         });
       } else {
         showAlertDialog('❌ ' + (r?.message || 'فشل الحذف'), 'error');
